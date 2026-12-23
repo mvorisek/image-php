@@ -310,7 +310,7 @@ class PhpDockerfileGenerator extends DockerfileGenerator
                 'exif',
                 'gd',
                 'gmp',
-                in_array($this->phpVersion, ['8.5', '8.6'], true) ? 'igbinary/igbinary@2e0788825c' : 'igbinary', // TODO waiting for merge https://github.com/igbinary/igbinary/pull/408
+                'igbinary',
                 in_array($this->phpVersion, ['8.5', '8.6'], true) ? 'Imagick/imagick@45adfb7b1e' : 'imagick', // TODO waiting for 3.8.1 release https://github.com/Imagick/imagick/pull/741
                 'intl',
                 'mysqli',

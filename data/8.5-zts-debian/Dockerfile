@@ -66,7 +66,7 @@ RUN IPE_ICU_EN_ONLY=1 install-php-extensions \
     exif \
     gd \
     gmp \
-    igbinary/igbinary@2e0788825c \
+    igbinary \
     Imagick/imagick@45adfb7b1e \
     intl \
     mysqli \
