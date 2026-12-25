@@ -18,6 +18,7 @@ RUN apk update \
 COPY patches patches
 WORKDIR phpsrc
 RUN git checkout -B master
+RUN sed -E 's~https://pear.php.net/install-pear-nozlib.phar~https://raw.githubusercontent.com/pear/pearweb_phars/master/install-pear-nozlib.phar~' -i scripts/dev/makedist pear/Makefile.frag
 RUN scripts/dev/makedist > /dev/null && mv php-master-*.tar.xz php.tar.xz
 RUN git add . -N && git diff --diff-filter=d "$(git rev-parse HEAD)"
 WORKDIR ../dlphp

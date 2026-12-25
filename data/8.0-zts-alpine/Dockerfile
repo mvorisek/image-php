@@ -18,6 +18,7 @@ RUN apk update \
 COPY patches patches
 WORKDIR phpsrc
 RUN git checkout -B master
+RUN sed -E 's~https://pear.php.net/install-pear-nozlib.phar~https://raw.githubusercontent.com/pear/pearweb_phars/master/install-pear-nozlib.phar~' -i scripts/dev/makedist pear/Makefile.frag
 RUN git apply -v ../patches/fix-pdo_oci-bug60994--php74-80.patch && git -c user.name="a" -c user.email="a@a" commit -am "Fix pdo_oci ext NCLOB read - https://github.com/php/php-src/pull/8018"
 RUN scripts/dev/makedist > /dev/null && mv php-master-*.tar.xz php.tar.xz
 RUN git add . -N && git diff --diff-filter=d "$(git rev-parse HEAD)"

@@ -181,6 +181,12 @@ class PhpDockerfileGenerator extends DockerfileGenerator
             . 'RUN git checkout -B master'
             . "\n"
             . (
+                in_array($this->phpVersion, ['7.4', '8.0', '8.1'], true)
+                    ? 'RUN sed -E \'s~https://pear.php.net/install-pear-nozlib.phar~https://raw.githubusercontent.com/pear/pearweb_phars/master/install-pear-nozlib.phar~\' -i scripts/dev/makedist pear/Makefile.frag'
+                        . "\n"
+                    : ''
+            )
+            . (
                 in_array($this->phpVersion, ['7.4', '8.0'], true)
                     ? 'RUN git apply -v ../patches/fix-pdo_oci-bug60994--php74-80.patch && git -c user.name="a" -c user.email="a@a" commit -am "Fix pdo_oci ext NCLOB read - https://github.com/php/php-src/pull/8018"'
                         . "\n"
