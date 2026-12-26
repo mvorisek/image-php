@@ -36,6 +36,10 @@ $phpVersionsFromSource = [
         'repo' => 'https://github.com/php/php-src.git', 'branchRegex' => 'refs/tags/PHP-8\.5\.[0-9]+',
         'forkDlPhpVersion' => '8.5', 'forkDlOsName' => ['alpine' => 'alpine3.22', 'debian' => 'bookworm']
     ],
+    '8.6' => [
+        'repo' => 'https://github.com/php/php-src.git', 'branchRegex' => 'refs/tags/PHP-8\.6\.[0-9]+',
+        'forkDlPhpVersion' => '8.6', 'forkDlOsName' => ['alpine' => 'alpine3.22', 'debian' => 'bookworm']
+    ],
 ];
 $osNames = ['alpine', 'debian'];
 $targetNames = ['basic', 'node', 'selenium'];
@@ -276,7 +280,7 @@ class PhpDockerfileGenerator extends DockerfileGenerator
             . 'COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/'
             . "\n"
             . (
-                in_array($this->phpVersion, ['8.5'], true)
+                in_array($this->phpVersion, ['8.5', '8.6'], true)
                 ? 'COPY ../../patches/fix-pdo_sqlsrv-package.xml fix-pdo_sqlsrv-package.xml'
                     . "\n"
                     . 'RUN git clone https://github.com/microsoft/msphpsql.git -b dev pdo_sqlsrv'
@@ -288,7 +292,7 @@ class PhpDockerfileGenerator extends DockerfileGenerator
                 : ''
             )
             . (
-                in_array($this->phpVersion, ['8.5'], true)
+                in_array($this->phpVersion, ['8.5', '8.6'], true)
                     ? 'RUN git clone --recurse-submodules https://github.com/phpredis/phpredis.git -b develop phpredis'
                         . " \\\n"
                         . '    && cd phpredis && git reset --hard 8be2306e4f && rm -r .git'
@@ -296,7 +300,7 @@ class PhpDockerfileGenerator extends DockerfileGenerator
                     : ''
             )
             . (
-                in_array($this->phpVersion, ['8.5'], true)
+                in_array($this->phpVersion, ['8.5', '8.6'], true)
                 ? 'RUN git clone https://github.com/xdebug/xdebug.git -b master xdebug'
                     . " \\\n"
                     . '    && cd xdebug && git reset --hard af9280fff4 && rm -r .git'
@@ -312,8 +316,8 @@ class PhpDockerfileGenerator extends DockerfileGenerator
                 'exif',
                 'gd',
                 'gmp',
-                in_array($this->phpVersion, ['8.5'], true) ? 'igbinary/igbinary@2e0788825c' : 'igbinary', // TODO waiting for merge https://github.com/igbinary/igbinary/pull/408
-                in_array($this->phpVersion, ['8.5'], true) ? 'Imagick/imagick@45adfb7b1e' : 'imagick', // TODO waiting for 3.8.1 release https://github.com/Imagick/imagick/pull/741
+                in_array($this->phpVersion, ['8.5', '8.6'], true) ? 'igbinary/igbinary@2e0788825c' : 'igbinary', // TODO waiting for merge https://github.com/igbinary/igbinary/pull/408
+                in_array($this->phpVersion, ['8.5', '8.6'], true) ? 'Imagick/imagick@45adfb7b1e' : 'imagick', // TODO waiting for 3.8.1 release https://github.com/Imagick/imagick/pull/741
                 'intl',
                 'mysqli',
                 in_array($this->phpVersion, ['7.4', '8.0', '8.1'], true) ? 'oci8' : 'php/pecl-database-oci8@e4c20008b0',
@@ -322,11 +326,11 @@ class PhpDockerfileGenerator extends DockerfileGenerator
                 'pdo_mysql',
                 in_array($this->phpVersion, ['7.4', '8.0', '8.1', '8.2'], true) ? 'pdo_oci' : 'php/pecl-database-pdo_oci@6575b4c5fe',
                 'pdo_pgsql',
-                in_array($this->phpVersion, ['8.5'], true) ? '$(realpath pdo_sqlsrv/source/pdo_sqlsrv)' : 'pdo_sqlsrv',
-                in_array($this->phpVersion, ['8.5'], true) ? '$(realpath phpredis)' : 'redis', // TODO waiting for 6.2.1 release https://github.com/phpredis/phpredis/pull/2676
+                in_array($this->phpVersion, ['8.5', '8.6'], true) ? '$(realpath pdo_sqlsrv/source/pdo_sqlsrv)' : 'pdo_sqlsrv',
+                in_array($this->phpVersion, ['8.5', '8.6'], true) ? '$(realpath phpredis)' : 'redis', // TODO waiting for 6.2.1 release https://github.com/phpredis/phpredis/pull/2676
                 'sockets',
                 'tidy',
-                in_array($this->phpVersion, ['8.5'], true) ? '$(realpath xdebug)' : 'xdebug',
+                in_array($this->phpVersion, ['8.5', '8.6'], true) ? '$(realpath xdebug)' : 'xdebug',
                 'xsl',
                 'zip',
             ])
