@@ -273,7 +273,7 @@ class PhpDockerfileGenerator extends DockerfileGenerator
             . "\n"
             . '# install common PHP extensions'
             . "\n"
-            . 'COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/'
+            . 'COPY --from=ghcr.io/mlocati/install-php-extensions:latest /usr/bin/install-php-extensions /usr/local/bin/'
             . "\n"
             . (
                 in_array($this->phpVersion, ['8.5'], true)
@@ -305,7 +305,7 @@ class PhpDockerfileGenerator extends DockerfileGenerator
                     . "\n"
                 : ''
             )
-            . 'RUN IPE_ICU_EN_ONLY=1 install-php-extensions'
+            . 'RUN IPE_ICU_EN_ONLY=1 install-php-extensions' . ($this->isDebug ? ' --build-type=with-symbols' : '')
             . " \\\n"
             . '    ' . implode(' \\' . "\n" . '    ', [
                 'bcmath',
@@ -331,6 +331,13 @@ class PhpDockerfileGenerator extends DockerfileGenerator
                 'zip',
             ])
             . (
+                in_array($this->phpVersion, ['7.4'], true)
+                    ? ''
+                        . " \\\n"
+                        . '    && mv /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini /usr/local/etc/php/conf.d/xx-php-ext-xdebug.ini'
+                    : ''
+            )
+            . (
                 $this->osName === 'alpine'
                     ? ''
                         . " \\\n"
@@ -339,7 +346,6 @@ class PhpDockerfileGenerator extends DockerfileGenerator
                         . '    && rm /usr/bin/gs'
                     : ''
             )
-            . ''
             . " \\\n"
             . '    # pack Oracle Instant Client libs, reduce image size by 85 MB'
             . "\n"

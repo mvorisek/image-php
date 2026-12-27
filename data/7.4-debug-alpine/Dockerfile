@@ -54,8 +54,8 @@ RUN apk update \
     && { echo '#!/bin/sh'; echo 'if [ -n "$GITHUB_WORKSPACE" ] && [ "$(id -u)" -eq 0 ]; then'; echo '    (cd / && /usr/bin/git config --global --add safe.directory "$GITHUB_WORKSPACE")'; echo 'fi'; echo '/usr/bin/git "$@"'; } > /usr/local/bin/git && chmod +x /usr/local/bin/git
 
 # install common PHP extensions
-COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
-RUN IPE_ICU_EN_ONLY=1 install-php-extensions \
+COPY --from=ghcr.io/mlocati/install-php-extensions:latest /usr/bin/install-php-extensions /usr/local/bin/
+RUN IPE_ICU_EN_ONLY=1 install-php-extensions --build-type=with-symbols \
     bcmath \
     exif \
     gd \
@@ -77,6 +77,7 @@ RUN IPE_ICU_EN_ONLY=1 install-php-extensions \
     xdebug \
     xsl \
     zip \
+    && mv /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini /usr/local/etc/php/conf.d/xx-php-ext-xdebug.ini \
     # remove Ghostscript binary, reduce Alpine image size by 23 MB, remove once https://gitlab.alpinelinux.org/alpine/aports/-/issues/13415 is fixed
     && rm /usr/bin/gs \
     # pack Oracle Instant Client libs, reduce image size by 85 MB
