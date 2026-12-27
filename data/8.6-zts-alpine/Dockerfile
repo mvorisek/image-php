@@ -21,7 +21,8 @@ RUN git checkout -B master
 RUN scripts/dev/makedist > /dev/null && mv php-master-*.tar.xz php.tar.xz
 RUN git add . -N && git diff --diff-filter=d "$(git rev-parse HEAD)"
 WORKDIR ../dlphp
-RUN rm -r [0-9].[0-9]*/ && sed -E 's~( // )error\("missing GPG keys for " \+ env\.version\)~\1["x"]~' -i Dockerfile-linux.template
+RUN rm -r [0-9].[0-9]*/ && sed -E 's~( // )error\("missing GPG keys for " \+ env\.version\)~\1["x"]~' -i Dockerfile-linux.template && sed -E '/def install_pear_pecl:/,/IN\(rcVersion;/ s~"8.5"\)~"8.5", "8.6")~' -i Dockerfile-linux.template \
+    && sed -E 's~env\.variant == "cli"~IN(env.variant; "cli", "nts")~' -i Dockerfile-linux.template
 RUN echo '{ "8.6": { "url": "x", "variants": [ "alpine3.22/zts" ], "version": "8.6.99" } }' > versions.json
 
 RUN git apply -v ../patches/revert-dlphp-gh1600-require-asc-url.patch

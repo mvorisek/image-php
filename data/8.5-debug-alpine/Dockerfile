@@ -51,14 +51,33 @@ RUN apk update \
     && { echo '#!/bin/sh'; echo 'if [ -n "$GITHUB_WORKSPACE" ] && [ "$(id -u)" -eq 0 ]; then'; echo '    (cd / && /usr/bin/git config --global --add safe.directory "$GITHUB_WORKSPACE")'; echo 'fi'; echo '/usr/bin/git "$@"'; } > /usr/local/bin/git && chmod +x /usr/local/bin/git
 
 # install common PHP extensions
+<<<<<<< HEAD
 COPY --from=ghcr.io/mlocati/install-php-extensions:latest /usr/bin/install-php-extensions /usr/local/bin/
 RUN IPE_ICU_EN_ONLY=1 install-php-extensions --build-type=with-symbols \
+=======
+COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
+COPY ../../patches/fix-pdo_sqlsrv-package.xml fix-pdo_sqlsrv-package.xml
+RUN git clone https://github.com/microsoft/msphpsql.git -b dev pdo_sqlsrv \
+    && cd pdo_sqlsrv && git reset --hard ac4d45dc44 && rm -r .git \
+    && cp -r source/shared source/pdo_sqlsrv && cp ../fix-pdo_sqlsrv-package.xml source/pdo_sqlsrv/package.xml
+RUN git clone --recurse-submodules https://github.com/phpredis/phpredis.git -b develop phpredis \
+    && cd phpredis && git reset --hard e3273a90fe && rm -r .git
+RUN git clone https://github.com/xdebug/xdebug.git -b master xdebug \
+    && cd xdebug && git reset --hard 61a5212380 && rm -r .git \
+    && sed -E 's~(<max>)[0-9]+.[0-9]+(.99</max>)~\199.99\2~' -i package.xml && sed -E 's~(if test "\$PHP_XDEBUG_FOUND_VERNUM" -ge ")[0-9]+(00"; then)~\19999\2~' -i config.m4
+RUN IPE_ICU_EN_ONLY=1 install-php-extensions \
+>>>>>>> 3985e2c (DEBUG PATCH FROM AI)
     bcmath \
     exif \
     gd \
     gmp \
+<<<<<<< HEAD
     igbinary \
     imagick \
+=======
+    igbinary/igbinary@37e35736ac \
+    Imagick/imagick@b580a705e2 \
+>>>>>>> 3985e2c (DEBUG PATCH FROM AI)
     intl \
     mysqli \
     php/pecl-database-oci8@38cb9f2bb6 \

@@ -73,35 +73,35 @@ jobs:
           docker cp $(docker create ci-target:patched-dlphp):/dlphp/img patched-dlphp
           && cd patched-dlphp
           && if [ "${{ matrix.imageName }}" == "8.6-alpine" ]; then
-          ((docker pull "php:8.6-cli-alpine3.22" || docker pull "php:8.6-cli-alpine3.22") || true)
+          ((docker pull "php:8.6-nts-alpine3.22" || docker pull "php:8.6-nts-alpine3.22") || true)
           && ((docker pull "$REGISTRY_IMAGE_NAME:8.6-alpine-base" || docker pull "$REGISTRY_IMAGE_NAME:8.6-alpine-base") || true)
-          && (docker build --cache-from "php:8.6-cli-alpine3.22" --cache-from "$REGISTRY_IMAGE_NAME:8.6-alpine-base" -t "ci-target:base" ./
-          || docker build --cache-from "php:8.6-cli-alpine3.22" --cache-from "$REGISTRY_IMAGE_NAME:8.6-alpine-base" -t "ci-target:base" ./)
+          && (docker build --cache-from "php:8.6-nts-alpine3.22" --cache-from "$REGISTRY_IMAGE_NAME:8.6-alpine-base" -t "ci-target:base" ./
+          || docker build --cache-from "php:8.6-nts-alpine3.22" --cache-from "$REGISTRY_IMAGE_NAME:8.6-alpine-base" -t "ci-target:base" ./)
           ; elif [ "${{ matrix.imageName }}" == "8.6-zts-alpine" ]; then
           ((docker pull "php:8.6-zts-alpine3.22" || docker pull "php:8.6-zts-alpine3.22") || true)
           && ((docker pull "$REGISTRY_IMAGE_NAME:8.6-zts-alpine-base" || docker pull "$REGISTRY_IMAGE_NAME:8.6-zts-alpine-base") || true)
           && (docker build --cache-from "php:8.6-zts-alpine3.22" --cache-from "$REGISTRY_IMAGE_NAME:8.6-zts-alpine-base" -t "ci-target:base" ./
           || docker build --cache-from "php:8.6-zts-alpine3.22" --cache-from "$REGISTRY_IMAGE_NAME:8.6-zts-alpine-base" -t "ci-target:base" ./)
           ; elif [ "${{ matrix.imageName }}" == "8.6-debug-alpine" ]; then
-          ((docker pull "php:8.6-cli-alpine3.22" || docker pull "php:8.6-cli-alpine3.22") || true)
+          ((docker pull "php:8.6-nts-alpine3.22" || docker pull "php:8.6-nts-alpine3.22") || true)
           && ((docker pull "$REGISTRY_IMAGE_NAME:8.6-debug-alpine-base" || docker pull "$REGISTRY_IMAGE_NAME:8.6-debug-alpine-base") || true)
-          && (docker build --cache-from "php:8.6-cli-alpine3.22" --cache-from "$REGISTRY_IMAGE_NAME:8.6-debug-alpine-base" -t "ci-target:base" ./
-          || docker build --cache-from "php:8.6-cli-alpine3.22" --cache-from "$REGISTRY_IMAGE_NAME:8.6-debug-alpine-base" -t "ci-target:base" ./)
+          && (docker build --cache-from "php:8.6-nts-alpine3.22" --cache-from "$REGISTRY_IMAGE_NAME:8.6-debug-alpine-base" -t "ci-target:base" ./
+          || docker build --cache-from "php:8.6-nts-alpine3.22" --cache-from "$REGISTRY_IMAGE_NAME:8.6-debug-alpine-base" -t "ci-target:base" ./)
           ; elif [ "${{ matrix.imageName }}" == "8.6-debian" ]; then
-          ((docker pull "php:8.6-cli-bookworm" || docker pull "php:8.6-cli-bookworm") || true)
+          ((docker pull "php:8.6-nts-bookworm" || docker pull "php:8.6-nts-bookworm") || true)
           && ((docker pull "$REGISTRY_IMAGE_NAME:8.6-debian-base" || docker pull "$REGISTRY_IMAGE_NAME:8.6-debian-base") || true)
-          && (docker build --cache-from "php:8.6-cli-bookworm" --cache-from "$REGISTRY_IMAGE_NAME:8.6-debian-base" -t "ci-target:base" ./
-          || docker build --cache-from "php:8.6-cli-bookworm" --cache-from "$REGISTRY_IMAGE_NAME:8.6-debian-base" -t "ci-target:base" ./)
+          && (docker build --cache-from "php:8.6-nts-bookworm" --cache-from "$REGISTRY_IMAGE_NAME:8.6-debian-base" -t "ci-target:base" ./
+          || docker build --cache-from "php:8.6-nts-bookworm" --cache-from "$REGISTRY_IMAGE_NAME:8.6-debian-base" -t "ci-target:base" ./)
           ; elif [ "${{ matrix.imageName }}" == "8.6-zts-debian" ]; then
           ((docker pull "php:8.6-zts-bookworm" || docker pull "php:8.6-zts-bookworm") || true)
           && ((docker pull "$REGISTRY_IMAGE_NAME:8.6-zts-debian-base" || docker pull "$REGISTRY_IMAGE_NAME:8.6-zts-debian-base") || true)
           && (docker build --cache-from "php:8.6-zts-bookworm" --cache-from "$REGISTRY_IMAGE_NAME:8.6-zts-debian-base" -t "ci-target:base" ./
           || docker build --cache-from "php:8.6-zts-bookworm" --cache-from "$REGISTRY_IMAGE_NAME:8.6-zts-debian-base" -t "ci-target:base" ./)
           ; elif [ "${{ matrix.imageName }}" == "8.6-debug-debian" ]; then
-          ((docker pull "php:8.6-cli-bookworm" || docker pull "php:8.6-cli-bookworm") || true)
+          ((docker pull "php:8.6-nts-bookworm" || docker pull "php:8.6-nts-bookworm") || true)
           && ((docker pull "$REGISTRY_IMAGE_NAME:8.6-debug-debian-base" || docker pull "$REGISTRY_IMAGE_NAME:8.6-debug-debian-base") || true)
-          && (docker build --cache-from "php:8.6-cli-bookworm" --cache-from "$REGISTRY_IMAGE_NAME:8.6-debug-debian-base" -t "ci-target:base" ./
-          || docker build --cache-from "php:8.6-cli-bookworm" --cache-from "$REGISTRY_IMAGE_NAME:8.6-debug-debian-base" -t "ci-target:base" ./)
+          && (docker build --cache-from "php:8.6-nts-bookworm" --cache-from "$REGISTRY_IMAGE_NAME:8.6-debug-debian-base" -t "ci-target:base" ./
+          || docker build --cache-from "php:8.6-nts-bookworm" --cache-from "$REGISTRY_IMAGE_NAME:8.6-debug-debian-base" -t "ci-target:base" ./)
           ; fi
 
       - name: 'Target "basic" - build'

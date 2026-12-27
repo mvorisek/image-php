@@ -139,6 +139,8 @@ class PhpDockerfileGenerator extends DockerfileGenerator
     {
         $helperGenerator = new DockerfileGenerator('alpine', 'alpine:latest', 'patched-dlphp');
 
+        $dlVariant = $this->isTs ? 'zts' : (version_compare($this->phpVersion, '8.6', '>=') ? 'nts' : 'cli');
+
         $phpsrcBranchCmd = '$(git ls-remote \'' . $this->phpSource['repo'] . '\' | grep -iE \'\s' . $this->phpSource['branchRegex'] . '$\' | sort -k2 -V | tee /dev/stderr | awk \'END{print $NF}\' | sed -E \'s~^refs/[^/]+/~~\')';
         $phpsrcCommitCmd = '$(git rev-parse HEAD)';
 
@@ -186,8 +188,15 @@ class PhpDockerfileGenerator extends DockerfileGenerator
                     : ''
             )
             . 'RUN rm -r [0-9].[0-9]*/ && sed -E \'s~( // )error\("missing GPG keys for " \+ env\.version\)~\1["x"]~\' -i Dockerfile-linux.template'
+            . (
+                version_compare($this->phpVersion, '8.6', '>=')
+                    ? ' && sed -E \'/def install_pear_pecl:/,/IN\\(rcVersion;/ s~"8.5"\\)~"8.5", "8.6")~\' -i Dockerfile-linux.template \\'
+                        . "\n"
+                        . '    && sed -E \'s~env\\.variant == "cli"~IN(env.variant; "cli", "nts")~\' -i Dockerfile-linux.template'
+                    : ''
+            )
             . "\n"
-            . 'RUN echo \'{ "' . $this->phpSource['forkDlPhpVersion'] . '": { "url": "x", "variants": [ "' . $this->phpSource['forkDlOsName'] . '/' . ($this->isTs ? 'zts' : 'cli') . '" ], "version": "' . preg_replace('~-rc\.$~', '.0RC', $this->phpSource['forkDlPhpVersion'] . '.') . '99" } }\' > versions.json'
+            . 'RUN echo \'{ "' . $this->phpSource['forkDlPhpVersion'] . '": { "url": "x", "variants": [ "' . $this->phpSource['forkDlOsName'] . '/' . $dlVariant . '" ], "version": "' . preg_replace('~-rc\.$~', '.0RC', $this->phpSource['forkDlPhpVersion'] . '.') . '99" } }\' > versions.json'
             . "\n"
             . (
                 in_array($this->phpVersion, ['7.4'], true)
@@ -203,7 +212,7 @@ class PhpDockerfileGenerator extends DockerfileGenerator
             )
             . 'RUN ' . ($this->isDebug ? 'DOCKER_PHP_ENABLE_DEBUG=1 ' : '') . './apply-templates.sh'
             . "\n"
-            . 'RUN mv ' . $this->phpSource['forkDlPhpVersion'] . '/' . $this->phpSource['forkDlOsName'] . '/' . ($this->isTs ? 'zts' : 'cli') . '/ img'
+            . 'RUN mv ' . $this->phpSource['forkDlPhpVersion'] . '/' . $this->phpSource['forkDlOsName'] . '/' . $dlVariant . '/ img'
             . "\n"
             . 'WORKDIR img'
             . "\n"
@@ -555,7 +564,7 @@ jobs:
           && cd patched-dlphp
           && ' . $genRuntimeConditionalCode($imageNames, function ($imageName, $phpVersion, $isTs, $osName) use ($phpVersionsFromSource, $createFullName) {
     $cacheFromImages = [
-        'php:' . $phpVersionsFromSource[$phpVersion]['forkDlPhpVersion'] . '-' . ($isTs ? 'zts' : 'cli') . '-' . $phpVersionsFromSource[$phpVersion]['forkDlOsName'][$osName],
+        'php:' . $phpVersionsFromSource[$phpVersion]['forkDlPhpVersion'] . '-' . ($isTs ? 'zts' : (version_compare($phpVersion, '8.6', '>=') ? 'nts' : 'cli')) . '-' . $phpVersionsFromSource[$phpVersion]['forkDlOsName'][$osName],
         '$REGISTRY_IMAGE_NAME:' . $createFullName($imageName, 'base'),
     ];
 

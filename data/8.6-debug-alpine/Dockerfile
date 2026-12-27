@@ -21,12 +21,13 @@ RUN git checkout -B master
 RUN scripts/dev/makedist > /dev/null && mv php-master-*.tar.xz php.tar.xz
 RUN git add . -N && git diff --diff-filter=d "$(git rev-parse HEAD)"
 WORKDIR ../dlphp
-RUN rm -r [0-9].[0-9]*/ && sed -E 's~( // )error\("missing GPG keys for " \+ env\.version\)~\1["x"]~' -i Dockerfile-linux.template
-RUN echo '{ "8.6": { "url": "x", "variants": [ "alpine3.22/cli" ], "version": "8.6.99" } }' > versions.json
+RUN rm -r [0-9].[0-9]*/ && sed -E 's~( // )error\("missing GPG keys for " \+ env\.version\)~\1["x"]~' -i Dockerfile-linux.template && sed -E '/def install_pear_pecl:/,/IN\(rcVersion;/ s~"8.5"\)~"8.5", "8.6")~' -i Dockerfile-linux.template \
+    && sed -E 's~env\.variant == "cli"~IN(env.variant; "cli", "nts")~' -i Dockerfile-linux.template
+RUN echo '{ "8.6": { "url": "x", "variants": [ "alpine3.22/nts" ], "version": "8.6.99" } }' > versions.json
 
 RUN git apply -v ../patches/revert-dlphp-gh1600-require-asc-url.patch
 RUN DOCKER_PHP_ENABLE_DEBUG=1 ./apply-templates.sh
-RUN mv 8.6/alpine3.22/cli/ img
+RUN mv 8.6/alpine3.22/nts/ img
 WORKDIR img
 RUN mv ../../phpsrc/php.tar.xz .
 RUN sed -E 's~^(ENV PHP_VERSION[ =]).*~\1CUSTOM--'"$(git ls-remote 'https://github.com/php/php-src.git' | grep -iE '\srefs/tags/PHP-8\.6\.[0-9]+$' | sort -k2 -V | tee /dev/stderr | awk 'END{print $NF}' | sed -E 's~^refs/[^/]+/~~')--$(git rev-parse HEAD)"'~' -i Dockerfile
