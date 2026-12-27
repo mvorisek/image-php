@@ -52,34 +52,25 @@ RUN (seq 1 8 | xargs -I{} mkdir -p /usr/share/man/man{}) \
 
 # install common PHP extensions
 COPY --from=ghcr.io/mlocati/install-php-extensions:latest /usr/bin/install-php-extensions /usr/local/bin/
-COPY ../../patches/fix-pdo_sqlsrv-package.xml fix-pdo_sqlsrv-package.xml
-RUN git clone https://github.com/microsoft/msphpsql.git -b dev pdo_sqlsrv \
-    && cd pdo_sqlsrv && git reset --hard b3e4bf2944 && rm -r .git \
-    && cp -r source/shared source/pdo_sqlsrv && cp ../fix-pdo_sqlsrv-package.xml source/pdo_sqlsrv/package.xml
-RUN git clone --recurse-submodules https://github.com/phpredis/phpredis.git -b develop phpredis \
-    && cd phpredis && git reset --hard 8be2306e4f && rm -r .git
-RUN git clone https://github.com/xdebug/xdebug.git -b master xdebug \
-    && cd xdebug && git reset --hard af9280fff4 && rm -r .git \
-    && sed -E 's~(<max>)[0-9]+.[0-9]+(.99</max>)~\199.99\2~' -i package.xml && sed -E 's~(if test "\$PHP_XDEBUG_FOUND_VERNUM" -ge ")[0-9]+(00"; then)~\19999\2~' -i config.m4
 RUN IPE_ICU_EN_ONLY=1 install-php-extensions --build-type=with-symbols \
     bcmath \
     exif \
     gd \
     gmp \
-    igbinary/igbinary@2e0788825c \
-    Imagick/imagick@45adfb7b1e \
+    igbinary \
+    imagick \
     intl \
     mysqli \
-    php/pecl-database-oci8@e4c20008b0 \
+    php/pecl-database-oci8@38cb9f2bb6 \
     pcntl \
     pdo_mysql \
-    php/pecl-database-pdo_oci@6575b4c5fe \
+    php/pecl-database-pdo_oci@950e4238e8 \
     pdo_pgsql \
-    $(realpath pdo_sqlsrv/source/pdo_sqlsrv) \
-    $(realpath phpredis) \
+    pdo_sqlsrv \
+    redis \
     sockets \
     tidy \
-    $(realpath xdebug) \
+    xdebug \
     xsl \
     zip \
     # pack Oracle Instant Client libs, reduce image size by 85 MB

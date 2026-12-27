@@ -61,7 +61,7 @@ RUN IPE_ICU_EN_ONLY=1 install-php-extensions \
     imagick \
     intl \
     mysqli \
-    php/pecl-database-oci8@e4c20008b0 \
+    php/pecl-database-oci8@38cb9f2bb6 \
     opcache \
     pcntl \
     pdo_mysql \
