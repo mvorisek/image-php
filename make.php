@@ -8,34 +8,6 @@ namespace Mvorisek\Docker\ImagePhp;
 // docker run --rm -v "$(git rev-parse --show-toplevel)":/h php:latest /h/make.php
 
 $phpVersionsFromSource = [
-    '7.4' => [
-        'repo' => 'https://github.com/php/php-src.git', 'branchRegex' => 'refs/tags/PHP-7\.4\.[0-9]+',
-        'forkDlPhpVersion' => '7.4', 'forkDlOsName' => ['alpine' => 'alpine3.16', 'debian' => 'bullseye'], 'forkDlRepoCommit' => '7388e44e40',
-    ],
-    '8.0' => [
-        'repo' => 'https://github.com/php/php-src.git', 'branchRegex' => 'refs/tags/PHP-8\.0\.[0-9]+',
-        'forkDlPhpVersion' => '8.0', 'forkDlOsName' => ['alpine' => 'alpine3.16', 'debian' => 'bullseye'], 'forkDlRepoCommit' => '4c0c395658',
-    ],
-    '8.1' => [
-        'repo' => 'https://github.com/php/php-src.git', 'branchRegex' => 'refs/tags/PHP-8\.1\.[0-9]+',
-        'forkDlPhpVersion' => '8.1', 'forkDlOsName' => ['alpine' => 'alpine3.19', 'debian' => 'bookworm'], 'forkDlRepoCommit' => '5c037abaf9',
-    ],
-    '8.2' => [
-        'repo' => 'https://github.com/php/php-src.git', 'branchRegex' => 'refs/tags/PHP-8\.2\.[0-9]+',
-        'forkDlPhpVersion' => '8.2', 'forkDlOsName' => ['alpine' => 'alpine3.22', 'debian' => 'bookworm'],
-    ],
-    '8.3' => [
-        'repo' => 'https://github.com/php/php-src.git', 'branchRegex' => 'refs/tags/PHP-8\.3\.[0-9]+',
-        'forkDlPhpVersion' => '8.3', 'forkDlOsName' => ['alpine' => 'alpine3.22', 'debian' => 'bookworm']
-    ],
-    '8.4' => [
-        'repo' => 'https://github.com/php/php-src.git', 'branchRegex' => 'refs/tags/PHP-8\.4\.[0-9]+',
-        'forkDlPhpVersion' => '8.4', 'forkDlOsName' => ['alpine' => 'alpine3.22', 'debian' => 'bookworm']
-    ],
-    '8.5' => [
-        'repo' => 'https://github.com/php/php-src.git', 'branchRegex' => 'refs/tags/PHP-8\.5\.[0-9]+',
-        'forkDlPhpVersion' => '8.5', 'forkDlOsName' => ['alpine' => 'alpine3.22', 'debian' => 'bookworm']
-    ],
     '8.6' => [
         'repo' => 'https://github.com/php/php-src.git', 'branchRegex' => 'refs/tags/PHP-8\.6\.[0-9]+',
         'forkDlPhpVersion' => '8.6', 'forkDlOsName' => ['alpine' => 'alpine3.22', 'debian' => 'bookworm']
