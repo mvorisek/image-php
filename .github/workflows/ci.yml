@@ -169,7 +169,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: 'Push tags to registry - 8.6.x'
-        if: (github.ref == 'refs/heads/master') && (matrix.imageName == '8.6-alpine' || matrix.imageName == '8.6-zts-alpine' || matrix.imageName == '8.6-debug-alpine' || matrix.imageName == '8.6-debian' || matrix.imageName == '8.6-zts-debian' || matrix.imageName == '8.6-debug-debian')
+        if: (matrix.imageName == '8.6-alpine' || matrix.imageName == '8.6-zts-alpine' || matrix.imageName == '8.6-debug-alpine' || matrix.imageName == '8.6-debian' || matrix.imageName == '8.6-zts-debian' || matrix.imageName == '8.6-debug-debian')
         run: >-
           dtp() { docker tag "ci-target:$1" "$REGISTRY_IMAGE_NAME:$2" && docker push "$REGISTRY_IMAGE_NAME:$2"; }
           && if [ "${{ matrix.imageName }}" == "8.6-alpine" ]; then
