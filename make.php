@@ -537,7 +537,7 @@ jobs:
       image: ghcr.io/mvorisek/image-php
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: "Check if files are in-sync"
         run: |
@@ -560,7 +560,7 @@ jobs:
 }, $imageNames)) . '
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
 ' . $genBatchedStepCode(fn ($imageNames) => '      - name: \'Build helper image - build\'
         # try to build twice to suppress random network issues with Github Actions
@@ -606,7 +606,7 @@ jobs:
 }, $targetNames)) . '
 
       - name: Login to registry
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ${{ env.REGISTRY_NAME }}
           username: ${{ github.repository_owner }}
