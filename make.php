@@ -36,6 +36,10 @@ $phpVersionsFromSource = [
         'repo' => 'https://github.com/php/php-src.git', 'branchRegex' => 'refs/tags/PHP-8\.5\.[0-9]+',
         'forkDlPhpVersion' => '8.5', 'forkDlOsName' => ['alpine' => 'alpine3.22', 'debian' => 'bookworm']
     ],
+    '8.6' => [
+        'repo' => 'https://github.com/php/php-src.git', 'branchRegex' => 'refs/tags/PHP-8\.6\.[0-9]+',
+        'forkDlPhpVersion' => '8.6', 'forkDlOsName' => ['alpine' => 'alpine3.22', 'debian' => 'bookworm']
+    ],
 ];
 $osNames = ['alpine', 'debian'];
 $targetNames = ['basic', 'node', 'selenium'];
