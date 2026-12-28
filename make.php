@@ -302,11 +302,14 @@ class PhpDockerfileGenerator extends DockerfileGenerator
             ])
             . (
                 in_array($this->phpVersion, ['7.4'], true)
-                    ? ''
-                        . " \\\n"
-                        . '    && mv /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini /usr/local/etc/php/conf.d/xx-php-ext-xdebug.ini'
+                    ? " \\\n"
+                        . '    && mv /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini /usr/local/etc/php/conf.d/docker2-php-ext-xdebug.ini'
                     : ''
             )
+            . " \\\n"
+            . '    && (cd /usr/local/etc/php/conf.d && for f in xx-*; do mv -- "$f" "docker2-${f#xx-}"; done)'
+            . " \\\n"
+            . '    && mv /usr/local/etc/php/conf.d/docker2-php-ext-xdebug.ini /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini'
             . (
                 $this->osName === 'alpine'
                     ? ''
@@ -319,7 +322,7 @@ class PhpDockerfileGenerator extends DockerfileGenerator
             . " \\\n"
             . '    # pack Oracle Instant Client libs, reduce image size by 85 MB'
             . "\n"
-            . '    && rm /usr/lib/oracle/*/client64/lib/*.jar && tar -czvf /usr/lib/oracle-pack.tar.gz -C / /usr/lib/oracle /usr/local/etc/php/conf.d/xx-php-ext-pdo_oci.ini /usr/local/etc/php/conf.d/xx-php-ext-oci8.ini && rm -r /usr/lib/oracle/* /usr/local/etc/php/conf.d/xx-php-ext-pdo_oci.ini /usr/local/etc/php/conf.d/xx-php-ext-oci8.ini && mv /usr/lib/oracle-pack.tar.gz /usr/lib/oracle/pack.tar.gz'
+            . '    && rm /usr/lib/oracle/*/client64/lib/*.jar && tar -czvf /usr/lib/oracle-pack.tar.gz -C / /usr/lib/oracle /usr/local/etc/php/conf.d/docker2-php-ext-pdo_oci.ini /usr/local/etc/php/conf.d/docker2-php-ext-oci8.ini && rm -r /usr/lib/oracle/* /usr/local/etc/php/conf.d/docker2-php-ext-pdo_oci.ini /usr/local/etc/php/conf.d/docker2-php-ext-oci8.ini && mv /usr/lib/oracle-pack.tar.gz /usr/lib/oracle/pack.tar.gz'
             . " \\\n"
             . '    && { echo \'#!/bin/sh\'; echo \'if [ ! -d /usr/lib/oracle/*/client64 ]; then\'; echo \'    tar -xzf /usr/lib/oracle/pack.tar.gz -C / && rm /usr/lib/oracle/pack.tar.gz\'; echo \'fi\'; } > /usr/lib/oracle/setup.sh && chmod +x /usr/lib/oracle/setup.sh'
             . "\n"

@@ -42,7 +42,7 @@ if (count($missingExts) > 0) {
     exit(1);
 }
 
-$xdebugConfPath = '/usr/local/etc/php/conf.d/xx-php-ext-xdebug.ini';
+$xdebugConfPath = '/usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini';
 if (!file_exists($xdebugConfPath) && in_array('xdebug', $loadedExts, true)) {
     echo 'TEST FAILED - missing xdebug configuration: ' . $xdebugConfPath . "\n";
 
