@@ -75,6 +75,7 @@ RUN IPE_ICU_EN_ONLY=1 install-php-extensions --build-type=with-symbols \
     xsl \
     zip \
     && (cd /usr/local/etc/php/conf.d && for f in xx-*; do mv -- "$f" "docker2-${f#xx-}"; done) \
+    && mv /usr/local/etc/php/conf.d/docker2-php-ext-xdebug.ini /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini \
     # remove Ghostscript binary, reduce Alpine image size by 23 MB, remove once https://gitlab.alpinelinux.org/alpine/aports/-/issues/13415 is fixed
     && rm /usr/bin/gs \
     # pack Oracle Instant Client libs, reduce image size by 85 MB
